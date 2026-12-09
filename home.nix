@@ -3,9 +3,14 @@
   lib,
   nur,
   pkgs,
+  inputs,
   ...
 }:
 {
+  imports = [
+    inputs.spicetify-nix.homeManagerModules.spicetify
+  ];
+
   home.username = "hatsunemiku";
   home.homeDirectory = "/home/hatsunemiku";
   home.stateVersion = "26.05";
@@ -166,6 +171,19 @@
       };
     };
   };
+
+  programs.spicetify =
+    let
+      spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+    in
+    {
+      enable = true;
+      enabledExtensions = with spicePkgs.extensions; [
+        adblockify
+        hidePodcasts
+        shuffle
+      ];
+    };
 
   services.ssh-agent.enable = true;
   programs.ssh = {
