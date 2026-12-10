@@ -203,6 +203,75 @@
     };
   };
 
+  programs.kitty = {
+    enable = true;
+    enableGitIntegration = true;
+    diffConfig = {
+      keybindings = {
+        q = "quit";
+        esc = "quit";
+        j = "scroll_by 1";
+        k = "scroll_by -1";
+        "ctrl+j" = "scroll_by 10";
+        "ctrl+k" = "scroll_by -10";
+        space = "scroll_to next-page";
+        b = "scroll_to prev-page";
+        "shift+space" = "scroll_to next-file";
+        "shift+b" = "scroll_to prev-file";
+        n = "scroll_to nex-change";
+        p = "scroll_to prev-change";
+        a = "change_context all";
+        "=" = "change_context default";
+        "+" = "change_context 5";
+        "-" = "change_context -5";
+        "/" = "start_search regex forward";
+        "?" = "start_search regex backward";
+        "." = "scroll_to next-match";
+        "," = "scroll_to prev-match";
+        "ctrl+f" = "start_search substring forward";
+        "ctrl+shift+f" = "start_search substring backward";
+        "ctrl+c" = "copy_to_clipboard_or_exit";
+      };
+      settings = {
+        mark_moved_lines = true;
+        word_diff_mode = "word";
+      };
+    };
+    keybindings = {
+      "ctrl+c" = "copy_or_interrupt";
+      "ctrl+shift+c" = "copy_to_clipboard";
+      "ctrl+shift+v" = "paste_from_clipboard";
+      "ctrl+shift+up" = "scroll_line_up smooth";
+      "ctrl+shift+down" = "scroll_line_down smooth";
+      "ctrl+shift+z" = "scroll_to_prompt -1";
+      "ctrl+shift+x" = "scroll_to_prompt 1";
+      "ctrl+shift+t" = "new_tab";
+      "ctrl+shift+w" = "close_tab";
+      "ctrl+shift+]" = "next_tab";
+      "ctrl+shift+[" = "previous_tab";
+      "ctrl+tab" = "next_tab";
+      "ctrl+shift+tab" = "previous_tab";
+      "ctrl+shift+." = "move_tab_forward";
+      "ctrl+shift+," = "move_tab_backward";
+      "ctrl+shift+alt+t" = "set_tab_title";
+      "ctrl+alt+1" = "goto_tab 1";
+      "ctrl+alt+2" = "goto_tab 2";
+      "ctrl+alt+3" = "goto_tab 3";
+      "ctrl+alt+4" = "goto_tab 4";
+      "ctrl+alt+5" = "goto_tab 5";
+      "ctrl+alt+6" = "goto_tab 6";
+      "ctrl+alt+7" = "goto_tab 7";
+      "ctrl+alt+8" = "goto_tab 8";
+      "ctrl+alt+9" = "goto_tab 9";
+      "ctrl+shift+delete" = "clear_terminal";
+    };
+    settings = {
+      enable_audio_bell = false;
+      scrollbar_jump_on_click = false;
+      scrollback_lines = 10000;
+    };
+  };
+
   home.packages = with pkgs; [
     swaylock
     swayidle

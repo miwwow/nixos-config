@@ -100,7 +100,6 @@
   ];
 
   environment.systemPackages = with pkgs; [
-    kitty
     vscodium
     vim
     wget
