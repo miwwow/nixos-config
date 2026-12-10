@@ -9,6 +9,7 @@
 {
   imports = [
     inputs.spicetify-nix.homeManagerModules.spicetify
+    inputs.catppuccin.homeModules.catppuccin
   ];
 
   home.username = "hatsunemiku";
@@ -163,6 +164,7 @@
           };
         };
         extensions = {
+          force = true;
           packages = with pkgs.nur.repos.rycee.firefox-addons; [
             ublock-origin
             proton-pass
@@ -200,16 +202,6 @@
       ControlMaster = "no";
       ControlPath = "~/.ssh/master-%r@%n:%p";
       ControlPersist = "no";
-    };
-  };
-
-  programs.starship = {
-    enable = true;
-    presets = [
-      "nerd-font-symbols"
-    ];
-    settings = {
-      add_newline = false;
     };
   };
 
@@ -280,6 +272,24 @@
       scrollbar_jump_on_click = false;
       scrollback_lines = 10000;
     };
+  };
+
+  programs.starship = {
+    enable = true;
+    presets = [
+      "nerd-font-symbols"
+      "catppuccin-powerline"
+    ];
+    settings = {
+      add_newline = false;
+      palette = "catppuccin_latte";
+    };
+  };
+
+  catppuccin = {
+    enable = true;
+    flavor = "latte";
+    starship.enable = false;
   };
 
   home.packages = with pkgs; [
