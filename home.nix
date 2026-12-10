@@ -106,6 +106,15 @@
 
   programs.waybar.enable = true;
 
+  programs.bash = {
+    enable = true;
+    enableCompletion = true;
+    enableVteIntegration = true;
+    initExtra = ''
+      eval "$(starship init bash)"
+    '';
+  };
+
   programs.git = {
     enable = true;
     signing = {
