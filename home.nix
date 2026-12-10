@@ -104,6 +104,8 @@
     ];
   };
 
+  programs.waybar.enable = true;
+
   programs.git = {
     enable = true;
     signing = {
@@ -295,7 +297,6 @@
   home.packages = with pkgs; [
     swaylock
     swayidle
-    waybar
     wl-clipboard
     xdg-desktop-portal
     xdg-desktop-portal-gtk
